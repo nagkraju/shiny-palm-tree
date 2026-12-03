@@ -1,7 +1,7 @@
 ---
 name: update-github-info
 description: Draft practical, sourced updates for Mona's GitHub Info website.
-intent: Keep Mona's GitHub Info website current with practical, sourced updates from official GitHub news.
+intent: Keep Mona's GitHub Info website current with practical, sourced updates from GitHub news and Awesome Copilot workflows.
 strict: true
 on:
   schedule:
@@ -15,6 +15,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 safe-outputs:
   create-pull-request:
     title-prefix: "[mona] "
@@ -30,12 +31,16 @@ engine:
 # Update Mona's GitHub Info website
 
 Read `notes/mona-notes.md` and the existing `site/content/github-info.md`.
-Fetch both https://github.blog/latest/ and https://github.blog/changelog/.
+Fetch all of these sources:
+- GitHub Blog: https://github.blog/latest/
+- GitHub Changelog: https://github.blog/changelog/
+- Awesome Copilot workflows: https://awesome-copilot.github.com/workflows/
+
 Use the notes to select recent, verified information that is practical for
 developers and fits the site's existing themes. Cite the source when adding
-information from either page, and preserve useful existing content.
+information from any of these sources, and preserve useful existing content.
 
-Edit only `site/content/github-info.md`. If either required source cannot be
+Edit only `site/content/github-info.md`. If any required source cannot be
 read, use `report_incomplete` rather than guessing. If the sources contain no
 useful, substantiated update that is not already covered, use `noop` with a
 brief reason.
